@@ -139,6 +139,9 @@ def process_bronze_to_silver(**context) -> str:
         if not row:
             continue
 
+        if "location_name" not in row or "event_time" not in row:
+            logging.warning("Missing location_name or event_time")
+            continue
 
         dedup_key = (row["location_name"], row["event_time"])
         if dedup_key in seen_keys:

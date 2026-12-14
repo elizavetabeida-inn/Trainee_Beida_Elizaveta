@@ -8,7 +8,7 @@ from google.cloud import storage
 logging.basicConfig(level=logging.INFO)
 storage_client = storage.Client()
 
-TOMORROW_API_URL = "https://api.tomorrow.io/v4/weather/realtime"
+TOMORROW_API_URL = os.environ["TOMORROW_API_URL"]
 
 
 @functions_framework.http
