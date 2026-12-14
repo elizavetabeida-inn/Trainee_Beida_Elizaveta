@@ -1,10 +1,46 @@
 .env
 .idea/
 .vscode/
-__pycache__/
 *.pyc
 *.csv
 *.xlsx
 .ruff_cache/
 *.json
 data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Secrets & Env
+.env
+*.tfvars
+keys/
+*.json
+!tests/fixtures/*.json
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+*.zip
+
+# Airflow
+airflow/logs/
+airflow/airflow.db
+airflow/airflow.cfg
+
+.env
+*.tfvars
+!example.tfvars
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/function.zip
+airflow/keys/
+airflow/logs/
+airflow/plugins/
+__pycache__/

@@ -1,0 +1,15 @@
+services:
+  airflow:
+    build: .
+    ports:
+      - "8080:8080"
+    env_file:
+      - ../.env
+    environment:
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      - GOOGLE_APPLICATION_CREDENTIALS=/opt/airflow/keys/airflow-sa.json
+      - DEFAULT_LOCATION=warsaw
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./keys:/opt/airflow/keys
+    command: standalone
