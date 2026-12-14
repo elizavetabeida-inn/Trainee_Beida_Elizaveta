@@ -1,8 +1,9 @@
 from pyspark import pipelines as dp
 from pyspark.sql import functions as F
+import os
 
-CATALOG = "workspace"
-VOLUME_PATH = f"/Volumes/{CATALOG}/raw_files/landing_zone"
+CATALOG = os.environ["CATALOG"]
+VOLUME_PATH = os.environ["VOLUME_PATH"]
 
 
 @dp.table(
