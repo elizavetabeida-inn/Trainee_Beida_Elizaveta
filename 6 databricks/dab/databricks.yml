@@ -1,0 +1,33 @@
+bundle:
+  name: taxi_medallion_bundle
+
+variables:
+  catalog_name:
+    default: workspace
+
+resources:
+  pipelines:
+    taxi_medallion_etl:
+      name: "[${bundle.target}] taxi_medallion_etl"
+      catalog: ${var.catalog_name}
+      schema: bronze
+      serverless: true
+      root_path: .
+      libraries:
+        - glob:
+            include: transformations/**
+
+  jobs:
+    taxi_medallion_job:
+      name: "[${bundle.target}] Run Taxi Medallion ETL"
+      tasks:
+        - task_key: refresh_etl_pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.taxi_medallion_etl.id}
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-02d3a462-1850.cloud.databricks.com
